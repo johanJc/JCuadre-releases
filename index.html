@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JCuadre · Descargar</title>
+<meta name="description" content="Punto de venta y control de caja para negocios de celulares. La plata separada por bolsitas, cuadre de caja sin enredos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JCuadre · Descargar">
+<meta property="og:description" content="Punto de venta y control de caja para negocios de celulares. La plata separada por bolsitas, cuadre de caja sin enredos.">
+<meta property="og:url" content="https://johanjc.github.io/JCuadre-releases/">
+<meta property="og:image" content="https://repository-images.githubusercontent.com/1490337699/f5d52a23-b635-482f-8b67-ec29494e5786">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+  :root {
+    --bg: #f6f5fb; --surface: #fff; --border: #e6e3f2; --text: #1e1b3a; --muted: #6b6787;
+    --primary: #6c47ff; --primary-hover: #5a35f0; --primary-soft: #eee9ff; --ink: #4528b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--bg); color: var(--text); padding: 24px;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  main {
+    width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px 36px; text-align: center;
+    box-shadow: 0 12px 40px rgba(69, 40, 184, .08);
+  }
+  .logo { width: 112px; height: 112px; }
+  h1 { font-size: 40px; margin: 16px 0 4px; letter-spacing: -.5px; }
+  .lead { font-size: 18px; color: var(--ink); margin: 0 0 28px; line-height: 1.45; }
+  .download {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--primary); color: #fff;
+    text-decoration: none; font-size: 18px; font-weight: 600; padding: 16px 32px; border-radius: 12px;
+    transition: background .15s;
+  }
+  .download:hover { background: var(--primary-hover); }
+  .download svg { width: 22px; height: 22px; }
+  .meta { margin: 12px 0 0; font-size: 14px; color: var(--muted); min-height: 1.4em; }
+  ul { text-align: left; margin: 32px 0 0; padding: 20px 24px 20px 40px; background: var(--primary-soft);
+       border-radius: 12px; line-height: 1.7; }
+  .note { text-align: left; margin: 20px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .note strong { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon.svg" alt="Ícono de JCuadre">
+  <h1>JCuadre</h1>
+  <p class="lead">Punto de venta y control de caja para tu negocio.<br>La plata separada por bolsitas, cuadre de caja sin enredos.</p>
+
+  <!-- Sin JavaScript el botón lleva a la página de la última versión; con JavaScript descarga directo el instalador. -->
+  <a id="download" class="download" href="https://github.com/johanJc/JCuadre-releases/releases/latest">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+    Descargar JCuadre
+  </a>
+  <p id="meta" class="meta">Para Windows 10 y 11</p>
+
+  <ul>
+    <li>Cobra rápido buscando por nombre o con lector de código de barras.</li>
+    <li>Ventas, gastos y saldo de cada bolsita por separado.</li>
+    <li>Cierre de caja con conteo del efectivo y sobrante o faltante.</li>
+    <li>Cada persona con su usuario: los empleados no ven costos ni ganancias.</li>
+    <li>Funciona en tu computador, sin internet, y se actualiza solo.</li>
+  </ul>
+
+  <p class="note"><strong>Al instalar:</strong> Windows puede mostrar «Windows protegió su PC». Toca <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Sale porque el programa todavía no tiene firma digital.</p>
+</main>
+<script>
+  // Busca el instalador de la última versión para que el botón lo descargue directo.
+  fetch('https://api.github.com/repos/johanJc/JCuadre-releases/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (release) {
+      var setup = release.assets.find(function (a) { return /-setup\.exe$/i.test(a.name); });
+      if (!setup) return;
+      document.getElementById('download').href = setup.browser_download_url;
+      var mb = (setup.size / 1048576).toFixed(1).replace('.', ',');
+      document.getElementById('meta').textContent =
+        'Versión ' + release.tag_name.replace(/^v/, '') + ' · ' + mb + ' MB · Para Windows 10 y 11';
+    })
+    .catch(function () { /* se queda el enlace a la página de la versión */ });
+</script>
+</body>
+</html>
